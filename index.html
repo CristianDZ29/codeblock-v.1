@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WebBlocks</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        <div class="brand-icon">🧱</div>
+
+        <div>
+            <h1>WebBlocks</h1>
+            <p>Del bloque al código</p>
+        </div>
+    </div>
+
+    <div class="top-actions">
+
+        <button id="previewBtn">
+            👁 Vista previa
+        </button>
+
+        <button id="codeBtn">
+            &lt;/&gt; Código
+        </button>
+
+        <button id="exportBtn" class="primary">
+            📦 Exportar
+        </button>
+
+        <button id="clearBtn" class="danger">
+            Limpiar
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="workspace">
+
+    <!-- PANEL DE BLOQUES -->
+
+    <aside class="sidebar">
+
+        <h2>Bloques</h2>
+
+        <p class="sidebar-description">
+            Arrastra los bloques hacia el lienzo.
+        </p>
+
+
+        <section class="block-section">
+
+            <h3>HTML</h3>
+
+            <div class="block-list">
+
+                <div
+                    class="palette-block html"
+                    draggable="true"
+                    data-type="heading">
+
+                    <span>H1</span>
+                    Título
+
+                </div>
+
+
+                <div
+                    class="palette-block html"
+                    draggable="true"
+                    data-type="paragraph">
+
+                    <span>P</span>
+                    Texto
+
+                </div>
+
+
+                <div
+                    class="palette-block html"
+                    draggable="true"
+                    data-type="button">
+
+                    <span>BTN</span>
+                    Botón
+
+                </div>
+
+
+                <div
+                    class="palette-block html"
+                    draggable="true"
+                    data-type="image">
+
+                    <span>IMG</span>
+                    Imagen
+
+                </div>
+
+
+                <div
+                    class="palette-block html"
+                    draggable="true"
+                    data-type="section">
+
+                    <span>SEC</span>
+                    Sección
+
+                </div>
+
+                <div
+                    class="palette-block html"
+                    draggable="true"
+                    data-type="layout">
+
+                    <span>FLEX</span>
+                    Layout
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="block-section">
+
+            <h3>JavaScript</h3>
+
+            <div class="block-list">
+
+                <div
+                    class="palette-block logic"
+                    draggable="true"
+                    data-type="event">
+
+                    ⚡ Evento
+
+                </div>
+
+
+                <div
+                    class="palette-block logic"
+                    draggable="true"
+                    data-type="alert">
+
+                    💬 Mensaje
+
+                </div>
+
+
+                <div
+                    class="palette-block logic"
+                    draggable="true"
+                    data-type="variable">
+
+                    📦 Variable
+
+                </div>
+
+
+                <div
+                    class="palette-block logic"
+                    draggable="true"
+                    data-type="condition">
+
+                    ❓ Condición
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="learning-box">
+
+            <strong>💡 Aprende mientras construyes</strong>
+
+            <p>
+                Cada bloque representa un concepto real
+                de HTML, CSS o JavaScript.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- LIENZO -->
+
+    <section class="canvas-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>Mi página web</h2>
+
+                <span id="status">
+                    Arrastra tu primer bloque
+                </span>
+
+            </div>
+
+
+            <button id="exampleBtn">
+                ✨ Ejemplo
+            </button>
+
+        </div>
+
+
+        <div
+            id="canvas"
+            class="canvas">
+
+        </div>
+
+    </section>
+
+
+    <!-- INSPECTOR -->
+
+    <aside class="inspector">
+
+        <h2>Propiedades</h2>
+
+        <div
+            id="inspectorContent"
+            class="empty-inspector">
+
+            Selecciona un bloque para
+            editar sus propiedades.
+
+        </div>
+
+    </aside>
+
+</main>
+
+
+<!-- MODAL CÓDIGO -->
+
+<dialog id="codeModal">
+
+    <div class="modal-header">
+
+        <h2>Tu código</h2>
+
+        <button id="closeCode">
+            ✕
+        </button>
+
+    </div>
+
+
+    <div class="tabs">
+
+        <button
+            class="tab active"
+            data-code-tab="html">
+
+            HTML
+
+        </button>
+
+
+        <button
+            class="tab"
+            data-code-tab="css">
+
+            CSS
+
+        </button>
+
+
+        <button
+            class="tab"
+            data-code-tab="js">
+
+            JavaScript
+
+        </button>
+
+    </div>
+
+
+    <pre id="codeOutput"></pre>
+
+
+    <div class="modal-actions">
+
+        <button id="copyCode">
+            📋 Copiar
+        </button>
+
+        <button
+            id="downloadCode"
+            class="primary">
+
+            Descargar
+
+        </button>
+
+    </div>
+
+</dialog>
+
+
+<!-- MODAL PREVIEW -->
+
+<dialog id="previewModal">
+
+    <div class="modal-header">
+
+        <h2>Vista previa</h2>
+
+        <button id="closePreview">
+            ✕
+        </button>
+
+    </div>
+
+
+    <iframe
+        id="previewFrame"
+        title="Vista previa">
+
+    </iframe>
+
+</dialog>
+
+
+<script src="js/state.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/generator.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
